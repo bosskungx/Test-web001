@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaSense AI - Smart Drug Quality Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <section id="page-home" class="page active">
+        <div class="home-container">
+            <div class="logo-area">
+                <img src="Logo.png" alt="PharmaSense AI Logo" class="main-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+                <div id="logo-fallback" class="capsule-icon-fallback" style="display:none;">💊</div>
+            </div>
+            <h1>PharmaSense AI</h1>
+            <p>ระบบตรวจจับและวิเคราะห์คุณภาพยาอัจฉริยะด้วยเทคโนโลยี AI</p>
+            <button id="btn-to-dash" class="btn-glow"><i class="fa-solid fa-play"></i> ANALYSIS</button>
+        </div>
+    </section>
+
+    <section id="page-dash" class="page">
+        <header>
+            <div class="header-left">
+                <img src="Logo.png" alt="Mini Logo" class="mini-logo" onerror="this.style.display='none';">
+                <h2>PharmaSense AI <span class="badge">ESP32 Live</span></h2>
+            </div>
+            <button id="btn-back-home" class="btn-secondary"><i class="fa-solid fa-house"></i> กลับหน้าหลัก</button>
+        </header>
+
+        <div class="container">
+            <div class="card card-temp">
+                <div class="card-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                <h3>Temperature</h3>
+                <h2 id="temp">--.- °C</h2>
+                <span class="sensor-sub">ESP32 Sensor</span>
+            </div>
+            <div class="card card-ntu">
+                <div class="card-icon"><i class="fa-solid fa-flask"></i></div>
+                <h3>Turbidity</h3>
+                <h2 id="ntu">--- NTU</h2>
+                <span class="sensor-sub">ESP32 Sensor</span>
+            </div>
+            <div class="card card-time">
+                <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                <h3>Dissolve Time</h3>
+                <h2 id="time">-- sec</h2>
+                <span class="sensor-sub">AI Estimated</span>
+            </div>
+            <div class="card card-score">
+                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>AI Core Score</h3>
+                <h2 id="score">-- %</h2>
+                <span class="sensor-sub">Realtime Monitor</span>
+            </div>
+        </div>
+
+        <div class="interactive-area">
+            <div class="capsule-float">💊</div>
+            <button id="btn-process" class="btn-glow btn-large">AI PROCESS</button>
+        </div>
+    </section>
+
+    <section id="page-loading" class="page">
+        <div class="loading-container">
+            <div class="radar-spinner">
+                <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+                <i class="fa-solid fa-brain AI-pulse"></i>
+            </div>
+            <h2>กำลังวิเคราะห์โครงสร้างและสารละลายด้วย AI</h2>
+            <p>ระบบกำลังล็อกข้อมูลและประมวลผลเทียบกับเกณฑ์มาตรฐาน...</p>
+            <div class="progress-bar-container"><div class="progress-bar-fill"></div></div>
+            <span class="timer-countdown">เหลือเวลาอีก 5 วินาที</span>
+            <br>
+            <button id="btn-cancel-loading" class="btn-secondary" style="margin-top: 25px;"><i class="fa-solid fa-xmark"></i> ยกเลิก (กลับหน้า 2)</button>
+        </div>
+    </section>
+
+    <section id="page-result" class="page">
+        <header>
+            <h2><i class="fa-solid fa-chart-pie"></i> สรุปผลการวิเคราะห์ (Snapshot)</h2>
+            <button id="btn-back-dash" class="btn-secondary"><i class="fa-solid fa-rotate-left"></i> วัดค่าใหม่</button>
+        </header>
+
+        <div class="result-layout">
+            <div class="result-status-card">
+                <div class="big-capsule" id="result-capsule">💊</div>
+                <h3>ผลการประเมินสถานะยา</h3>
+                <div id="status-box" class="status-banner"><span id="final-status">WAITING</span></div>
+                <p id="status-desc">...</p>
+            </div>
+            <div class="result-charts-area">
+                <div class="chart-box">
+                    <h4><i class="fa-solid fa-chart-line"></i> กราฟอุณหภูมิ (Temperature)</h4>
+                    <canvas id="resultChart1"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h4><i class="fa-solid fa-chart-bar"></i> กราฟความขุ่น (Turbidity)</h4>
+                    <canvas id="resultChart2"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3><i class="fa-solid fa-database"></i> ข้อมูลที่บันทึกก่อนทำการวิเคราะห์ (10 รายการล่าสุด)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>เวลา</th>
+                            <th>อุณหภูมิ</th>
+                            <th>ความขุ่น</th>
+                            <th>เวลาละลาย</th>
+                            <th>AI Score</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
